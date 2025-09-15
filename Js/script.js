@@ -42,7 +42,7 @@ fetch('Img/treelove.svg')
         setTimeout(() => {
           showDedicationText();
           // Mostrar petalos flotando
-          startFloatingObjects();
+          startFallingLeaves();
           // Mostrar cuenta regresiva
           showCountdown();
           // Iniciar música de fondo
@@ -70,7 +70,7 @@ function getURLParam(name) {
 function showDedicationText() { //seguidores
   let text = getURLParam('text');
   if (!text) {
-    text = `Para mi loca y futura esposa, con la ayuda de esta página web nos ayudará a llevar un mejor control de el tiempo que pasaremos juntos.`;  } else {
+    text = `Para mi loca y futura esposa, con la ayuda de esta página web nos mostrará llevar un mejor control de el tiempo que pasaremos juntos.`;  } else {
     text = decodeURIComponent(text).replace(/\\n/g, '\n');
   }
   const container = document.getElementById('dedication-text');
@@ -108,37 +108,44 @@ function showSignature() {
 
 
 // Controlador de objetos flotantes
-function startFloatingObjects() {
+function startFallingLeaves() {
   const container = document.getElementById('floating-objects');
+  const leafTypes = ['🍂', '🍁'];
+  const leafColors = ['#d95b43', '#c04a3c', '#f2a154', '#a63434'];
   let count = 0;
-  function spawn() {
+
+  function spawnLeaf() {
     let el = document.createElement('div');
-    el.className = 'floating-petal';
-    // Posición inicial
-    el.style.left = `${Math.random() * 90 + 2}%`;
-    el.style.top = `${100 + Math.random() * 10}%`;
-    el.style.opacity = 0.7 + Math.random() * 0.3;
+    el.className = 'falling-leaf';
+    
+    // Elige un tipo de hoja y color al azar
+    el.innerHTML = leafTypes[Math.floor(Math.random() * leafTypes.length)];
+    el.style.color = leafColors[Math.floor(Math.random() * leafColors.length)];
+
+    // Posición inicial y tamaño aleatorios
+    el.style.left = `${Math.random() * 100}vw`;
+    el.style.fontSize = `${1 + Math.random() * 1.5}rem`;
+    
+    // Duración y retraso de animación aleatorios
+    const duration = 5000 + Math.random() * 8000; // Entre 5 y 13 segundos
+    el.style.animationDuration = `${duration}ms`;
+    el.style.animationDelay = `${Math.random() * 5000}ms`;
+    
     container.appendChild(el);
 
-    // Animación flotante
-    const duration = 6000 + Math.random() * 4000;
-    const drift = (Math.random() - 0.5) * 60;
-    setTimeout(() => {
-      el.style.transition = `transform ${duration}ms linear, opacity 1.2s`;
-      el.style.transform = `translate(${drift}px, -110vh) scale(${0.8 + Math.random() * 0.6}) rotate(${Math.random() * 360}deg)`;
-      el.style.opacity = 0.2;
-    }, 30);
-
-    // Eliminar después de animar
+    // Elimina la hoja del DOM después de que termine su animación
     setTimeout(() => {
       if (el.parentNode) el.parentNode.removeChild(el);
-    }, duration + 2000);
+    }, duration + 5000);
 
-    // Generar más objetos
-    if (count++ < 32) setTimeout(spawn, 350 + Math.random() * 500);
-    else setTimeout(spawn, 1200 + Math.random() * 1200);
+    // Genera hojas continuamente
+    if (count++ < 40) { // Genera 40 hojas rápidamente al inicio
+        setTimeout(spawnLeaf, 150);
+    } else { // Luego genera hojas más espaciadas
+        setTimeout(spawnLeaf, 1000 + Math.random() * 1000);
+    }
   }
-  spawn();
+  spawnLeaf();
 }
 
 // Cuenta regresiva o fecha especial

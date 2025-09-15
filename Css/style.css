@@ -4,7 +4,7 @@ body {
     width: 100vw;
     height: 100vh;
     overflow: hidden;
-    background: #fcfcfc;
+    background: #9c5f65;
 }
 
 #fireworks-canvas {
@@ -86,9 +86,9 @@ body {
   max-height: 90vh;
   overflow: visible;
   padding: 1em 1.5em 1em 1em;
-  background: rgba(255,255,255,0.92);
+  background: transparent;
   border-radius: 0.7em;
-  box-shadow: 0 2px 16px #e6002611;
+  box-shadow: none;
   /* Permite que la caja crezca en altura y ancho */
   transition: max-width 0.4s, min-width 0.4s, width 0.4s;
 }
@@ -132,7 +132,7 @@ body {
   display: block;
   font-family: 'Dancing Script', 'Pacifico', cursive, sans-serif;
   font-size: 2.2rem;
-  color: #e60026;
+  color: #050505;
   opacity: 0;
   z-index: 5;
   white-space: pre;
@@ -192,5 +192,24 @@ body {
   }
   .signature {
     font-size: 1.3rem;
+  }
+  
+}
+.falling-leaf {
+  position: absolute;
+  top: -50px; /* Comienzan fuera de la pantalla, arriba */
+  color: #d95b43;
+  font-size: 2rem;
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    /* Mueve las hojas hacia abajo y las rota */
+    transform: translateY(110vh) rotate(720deg);
   }
 }
